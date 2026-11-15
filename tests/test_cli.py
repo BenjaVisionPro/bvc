@@ -122,6 +122,13 @@ else:
 '''
 
 
+class StartupScriptTests(unittest.TestCase):
+    def test_connect_is_registered_before_users_resolves_its_dependency(self):
+        script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
+        self.assertLess(script.index("baseline: 'CatalystConnect';"),
+                        script.index("baseline: 'CatalystUsers';"))
+
+
 class CliTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='bvc-test-')

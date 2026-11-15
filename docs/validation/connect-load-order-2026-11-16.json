@@ -1,0 +1,74 @@
+{
+  "canonicalPath": "/opt/TestNewBVC/SuperGame/git_root/projects/CatalystConnect",
+  "forgottenPath": "/opt/TestNewBVC/SuperGame/devkit/pharo-local/iceberg/BenjaVisionPro/CatalystConnect",
+  "passed": true,
+  "sourceUnchanged": true,
+  "usersConnectRepositories": [
+    "gitlocal:///opt/TestNewBVC/SuperGame/git_root/projects/CatalystConnect/src"
+  ],
+  "verifiedDefinitions": [
+    [
+      "BVC-Connect-Objects-Core",
+      99
+    ],
+    [
+      "BVC-Connect-Objects-Pharo",
+      5
+    ],
+    [
+      "BVC-Connect-Objects-Tests",
+      64
+    ],
+    [
+      "BVC-Connect-Quic-Configuration",
+      13
+    ],
+    [
+      "BVC-Connect-Quic-Core",
+      186
+    ],
+    [
+      "BVC-Connect-Quic-Pharo",
+      101
+    ],
+    [
+      "BVC-Connect-Quic-Tests",
+      138
+    ],
+    [
+      "BVC-Connect-Quic-Tests-Configuration",
+      5
+    ],
+    [
+      "BVC-Connect-Quic-Tests-Pharo",
+      41
+    ],
+    [
+      "BaselineOfCatalystConnect",
+      4
+    ]
+  ],
+  "repositoryCount": 1,
+  "forgottenCheckoutRetained": true,
+  "date": "2026-11-16",
+  "cause": "Users tests-connect loaded before the project-local Connect registration; Users fell back to its GitHub repository, then bvc loaded Connect again from gitlocal.",
+  "fix": "Load project-local Connect before Users.",
+  "oldDownloadedConnectRevision": "d410434cb360c437291e6c9e3fbe5fa1462cec81",
+  "projectConnectRevision": "ba75ff7c001508743ddd2831a3b72b085ffe9c02",
+  "currentImageCodeReloaded": false,
+  "imageSaved": false,
+  "fullBuildRerun": false,
+  "loaderParsedInLiveGT": true,
+  "regressionFailsOnOldOrder": true,
+  "regressionPassesOnNewOrder": true,
+  "recoveredSource": "catalyst-workspace/recovery/connect-load-order-20261116/Connect-image",
+  "sourceRecoveryComparedEveryDefinition": true,
+  "loaderSha256": "a70ce152cb65bc7323f970776d920bfa47b33310c7207a7472ad993dd8da6fdb",
+  "gitToolEntriesAfter": 1,
+  "bvcCli": {
+    "tests": 55,
+    "passed": true,
+    "output": "----------------------------------------------------------------------\nRan 55 tests in 123.304s\n\nOK",
+    "logSha256": "2af2c0f27bed352cba43452fd3475385bf838742e19390768002c64bc9c7bf75"
+  }
+}

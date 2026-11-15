@@ -83,18 +83,20 @@ Metacello new
 	onConflictUseLoaded;
 	load: #('RuntimeTests').
 
+"Register the project-local Connect before Users resolves its Connect dependency.
+Otherwise Users falls back to GitHub and creates a second Iceberg checkout."
+Metacello new
+	repository: projectsRoot, '/CatalystConnect/src';
+	baseline: 'CatalystConnect';
+	onConflictUseLoaded;
+	load: #('reference' 'tests').
+
 "Users Runtime service and portable examples share the installed Runtime backend."
 Metacello new
 	repository: projectsRoot, '/catalyst-users/src';
 	baseline: 'CatalystUsers';
 	onConflictUseLoaded;
 	load: #('tests' 'tests-connect').
-
-Metacello new
-	repository: projectsRoot, '/CatalystConnect/src';
-	baseline: 'CatalystConnect';
-	onConflictUseLoaded;
-	load: #('reference' 'tests').
 
 Metacello new
 	repository: projectsRoot, '/CatalystProcess/src';

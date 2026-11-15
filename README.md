@@ -312,8 +312,11 @@ those dependencies for the build machine. Runtime downloads and repository
 branches are not yet locked to reproducible revisions.
 
 The bundled project set checks out `BenjaVision-Catalyst/catalyst-users` under
-`catalyst-users`. After Runtime, GT loads the `CatalystUsers` baseline's `tests`
-group, including the Users service and portable examples. The GemStone Rowan
+`catalyst-users`. After Runtime and the project-local Connect, GT loads the
+`CatalystUsers` baseline's `tests` and `tests-connect` groups, including the Users
+service, portable examples and Connect integration. Connect must be registered
+first so Users reuses that checkout instead of downloading a second GitHub copy.
+The GemStone Rowan
 installer loads the production `CatalystUsers.ston` specification from that same
 checkout. Project-specific project sets or loader overrides must include Users
 explicitly if they replace these bundled files.
