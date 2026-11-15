@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-16",
+  "gtVersion": "1.1.682",
+  "platform": "native macOS arm64",
+  "reportedLog": "/opt/TestNewBVC/SuperGame/PharoDebug.log",
+  "reportedScript": "/opt/git/BenjaVisionPro/bvc/config/gt/startup_scripts/loadProjects.st",
+  "cause": "Stray t after 2 seconds wait is parsed as a unary message to the returned Duration.",
+  "change": "Terminate 2 seconds wait with a period and remove the trailing t.",
+  "gtValidation": {
+    "passed": true,
+    "correctedEndingExecuted": true,
+    "parsedScripts": [
+      "preLoad.st",
+      "loadProjects.st",
+      "postLoad.st"
+    ],
+    "correctedEnding": "\n2 seconds wait.\n",
+    "originalFailure": "t"
+  },
+  "productionClassesChanged": false,
+  "fullBuildRerun": false,
+  "scope": "Executed both original and corrected loader endings in an independent GT image; parsed the complete preLoad/loadProjects/postLoad scripts. CLI tests use stubbed external runtimes.",
+  "evidence": "catalyst-workspace/recovery/gt-loader-tail-20261116",
+  "sha256": {
+    "preLoad.st": "889021e2e547bf9049f525323385212d8f5d5760ce2279af24e0a812da700ea5",
+    "loadProjects.st": "2892f684addc5dadc73f4a1b5447b9c700d036ecf587e7a316bd800f843c4522",
+    "postLoad.st": "7096bd080ff2b085d9512c199115f42fd6a55c37d4038d12b3b671e9d5aea541"
+  }
+}

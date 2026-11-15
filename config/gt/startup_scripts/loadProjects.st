@@ -110,5 +110,4 @@ Metacello new
 	onConflictUseLoaded;
 	load: #('Development').
 
-2 seconds wait
-t
+2 seconds wait.
