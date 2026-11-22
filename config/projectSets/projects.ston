@@ -38,6 +38,12 @@ GDKProjectSet {
 				'origin' : 'git@github.com:BenjaVision-Catalyst/catalyst-simulator.git'
 			}
 		},
+		'catalyst-inventory' : {
+			'revision' : 'main',
+			'gitUrls' : {
+				'origin' : 'git@github.com:BenjaVision-Catalyst/catalyst-inventory.git'
+			}
+		},
 		'catalyst-users' : {
 			'revision' : 'main',
 			'gitUrls' : {

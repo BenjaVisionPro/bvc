@@ -554,7 +554,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.installed_projects(), [
             'RemoteServiceReplication', 'RowanClientServices', 'Sparkle',
             'gtoolkit-wireencoding', 'gt4gemstone', 'gtoolkit-remote',
-            'CatalystFoundation', 'CatalystSimulatorCore', 'CatalystRuntime',
+            'CatalystFoundation', 'CatalystSimulatorCore', 'CatalystInventoryCore',
+            'CatalystRuntime',
             'CatalystUsers', 'CatalystProcess'])
         for _, args in self.events('installProject.stone'):
             self.assertNotIn('-D', args)
@@ -630,19 +631,19 @@ class CliTests(unittest.TestCase):
 
     def use_bundled_seaside_projects(self):
         (self.project / 'config/gemstone/installers/seaside_projects.install').unlink()
-        sources = self.project / 'git_root/projects/catalyst-simulator/src'
-        sources.mkdir(parents=True)
+        for project in ('catalyst-simulator', 'catalyst-inventory'):
+            (self.project / 'git_root/projects' / project / 'src').mkdir(parents=True)
 
     def topaz_recipes(self):
         return [Path(args[args.index('-S') + 1]).name
                 for _, args in self.events('topaz')]
 
-    def test_bundled_seaside_projects_load_foundation_runtime_and_simulator(self):
+    def test_bundled_seaside_projects_load_portable_components(self):
         self.use_bundled_seaside_projects()
         self.cli('start', 'sim-dev', '--with-seaside')
         self.assertEqual(self.topaz_recipes(), [
             'load-portable-foundation.topaz', 'load-portable-runtime.topaz',
-            'load-portable-simulator.topaz'])
+            'load-portable-simulator.topaz', 'load-portable-inventory.topaz'])
         env = json.loads((self.root / 'simulator-environment').read_text())
         self.assertEqual(env['source'], str(
             self.project / 'git_root/projects/catalyst-simulator/src'))
@@ -654,7 +655,7 @@ class CliTests(unittest.TestCase):
         self.use_bundled_seaside_projects()
         marker = self.project / 'stones/.sim-dev.bvc-installing'
         recipes = ['load-portable-foundation.topaz', 'load-portable-runtime.topaz',
-                   'load-portable-simulator.topaz']
+                   'load-portable-simulator.topaz', 'load-portable-inventory.topaz']
         for recipe in recipes:
             with self.subTest(recipe=recipe):
                 before = len(self.events('topaz'))
@@ -677,7 +678,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.events('topaz'), [])
         marker = self.project / 'stones/.sim-dev.bvc-installing'
         self.assertEqual(marker.read_text().strip(), 'seaside:devtools')
-        (self.project / 'git_root/projects/catalyst-simulator/src').mkdir(parents=True)
+        for project in ('catalyst-simulator', 'catalyst-inventory'):
+            (self.project / 'git_root/projects' / project / 'src').mkdir(parents=True)
         self.cli('start', 'sim-dev', '--with-seaside')
         self.assertFalse(marker.exists())
         self.assertEqual(len(self.events('createStone.solo')), 1)

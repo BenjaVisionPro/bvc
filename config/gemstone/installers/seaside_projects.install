@@ -1,6 +1,7 @@
 # Temporary Metacello route. Rowan deployment installers are separate.
 install_seaside_projects() {
   local recipe
+  export BVC_INVENTORY_SOURCE="${BVC_INVENTORY_SOURCE:-${gitDir_projects}/catalyst-inventory/src}"
   export BVC_SIMULATOR_SOURCE="${BVC_SIMULATOR_SOURCE:-${gitDir_projects}/catalyst-simulator/src}"
   export BVC_SIMULATOR_REPORT="${BVC_SIMULATOR_REPORT:-${stoneDir}/portable-simulator-validation.ston}"
   export BVC_RUNTIME_REPOSITORY="${BVC_RUNTIME_REPOSITORY:-tonel://${gitDir_projects}/CatalystRuntime/src}"
@@ -8,6 +9,7 @@ install_seaside_projects() {
   export BVC_SIMULATOR_LOAD_RUNTIME=1
   [ -d "$BVC_SIMULATOR_SOURCE" ] || { error_banner "Missing Simulator sources: ${BVC_SIMULATOR_SOURCE}"; return 1; }
   [ -d "${BVC_RUNTIME_REPOSITORY#tonel://}" ] || { error_banner "Missing native Runtime sources"; return 1; }
+  [ -d "$BVC_INVENTORY_SOURCE" ] || { error_banner "Missing Inventory sources: ${BVC_INVENTORY_SOURCE}"; return 1; }
   recipe=$(conf_resolve 'gemstone/load-portable-foundation.topaz')
   topaz -l -I "${gitDir_devtools}/gt4gemstone/scripts/loginDataCurator.topaz" \
     -S "$recipe" < /dev/zero || return
@@ -15,6 +17,9 @@ install_seaside_projects() {
   topaz -l -I "${gitDir_devtools}/gt4gemstone/scripts/loginDataCurator.topaz" \
     -S "$recipe" < /dev/zero || return
   recipe=$(conf_resolve 'gemstone/load-portable-simulator.topaz')
+  topaz -l -I "${gitDir_devtools}/gt4gemstone/scripts/loginDataCurator.topaz" \
+    -S "$recipe" < /dev/zero || return
+  recipe=$(conf_resolve 'gemstone/load-portable-inventory.topaz')
   topaz -l -I "${gitDir_devtools}/gt4gemstone/scripts/loginDataCurator.topaz" \
     -S "$recipe" < /dev/zero
 }

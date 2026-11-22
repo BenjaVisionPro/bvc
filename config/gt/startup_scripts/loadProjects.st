@@ -83,6 +83,12 @@ Metacello new
 	onConflictUseLoaded;
 	load: #('RuntimeTests').
 
+Metacello new
+	repository: projectsRoot, '/catalyst-inventory/src';
+	baseline: 'CatalystInventory';
+	onConflictUseLoaded;
+	load: #('Core').
+
 "Register the project-local Connect before Users resolves its Connect dependency.
 Otherwise Users falls back to GitHub and creates a second Iceberg checkout."
 Metacello new

@@ -1,0 +1,27 @@
+iferr 1 stk
+iferr 2 stack
+iferr 3 exit
+
+## Foundation bootstrap provides the Tonel reader.
+expectvalue true
+run
+| source directory packages |
+source := System gemEnvironmentVariable: 'BVC_INVENTORY_SOURCE'.
+source isNil ifTrue: [self error: 'BVC_INVENTORY_SOURCE is required'].
+directory := MetacelloPlatform current fileHandleOn: source.
+packages := #('BaselineOfCatalystInventory' 'BVC-Inventory-Core').
+GsDeployer deploy: [
+ packages do: [:package | | definitions |
+  definitions := (TonelMCReader on: directory fileName: package) snapshot definitions.
+  (definitions select: [:each | each isClassDefinition]) do: [:each | each load].
+  (definitions select: [:each | each isMethodDefinition]) do: [:each | each load]]].
+packages do: [:package | | expected actual |
+ expected := (TonelMCReader on: directory fileName: package) snapshot definitions reject: [:each | each isOrganizationDefinition].
+ actual := (MCPackage named: package) snapshot definitions reject: [:each | each isOrganizationDefinition].
+ (expected size = actual size and: [expected allSatisfy: [:each | actual includes: each]])
+  ifFalse: [self error: 'Inventory source mismatch: ', package]].
+true
+%
+commit
+errorCount
+exit
