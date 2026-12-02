@@ -123,6 +123,11 @@ else:
 
 
 class StartupScriptTests(unittest.TestCase):
+    def test_inventory_loads_development_group(self):
+        script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
+        inventory_load = script.split("baseline: 'CatalystInventory';", 1)[1]
+        self.assertIn("load: #('Development').", inventory_load.split('Metacello new', 1)[0])
+
     def test_connect_is_registered_before_users_resolves_its_dependency(self):
         script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
         self.assertLess(script.index("baseline: 'CatalystConnect';"),
