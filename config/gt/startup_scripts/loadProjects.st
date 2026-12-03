@@ -13,6 +13,9 @@ the GT release need not register its bundled projects in Metacello."
 Metacello new baseline: 'FuturesCore'; lock.
 Metacello new baseline: 'Futures'; lock.
 
+"Keep the GT release's Winit bindings and Winit-Morphic renderer together."
+Metacello new baseline: 'Winit'; lock.
+
 Metacello new
         baseline: 'SpartaSkia';
         repository: 'tonel:///opt/git/JupiterJones/gt-blur-workspace/sparta/src';
