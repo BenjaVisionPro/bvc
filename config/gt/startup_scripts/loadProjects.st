@@ -21,11 +21,14 @@ Metacello new
         repository: 'tonel:///opt/git/JupiterJones/gt-blur-workspace/sparta/src';
     	onConflictUseIncoming;
         load.
+
+"Load the blur fork's rendering packages and keep the release's windowing host.
+The fork's BlocHost-Glutin targets Winit, while newer releases use Winit30."
 Metacello new
         baseline: 'Bloc';
         repository: 'tonel:///opt/git/JupiterJones/gt-blur-workspace/Bloc/src';
     	onConflictUseLoaded;
-        load.
+        load: #('Bloc-Sparta').
 
 
 Metacello new
