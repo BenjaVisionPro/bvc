@@ -11,9 +11,15 @@ source isNil ifTrue: [self error: 'BVC_INVENTORY_SOURCE is required'].
 directory := MetacelloPlatform current fileHandleOn: source.
 packages := #('BaselineOfCatalystInventory' 'BVC-Inventory-Core').
 GsDeployer deploy: [
- packages do: [:package | | definitions |
+ packages do: [:package | | definitions pending ready |
   definitions := (TonelMCReader on: directory fileName: package) snapshot definitions.
-  (definitions select: [:each | each isClassDefinition]) do: [:each | each load].
+  pending := (definitions select: [:each | each isClassDefinition]) asOrderedCollection.
+  [pending notEmpty] whileTrue: [
+   ready := pending reject: [:definition | pending anySatisfy: [:parent |
+    parent className asString = definition superclassName asString]].
+   ready isEmpty ifTrue: [self error: 'Cyclic Inventory source dependencies: ', package].
+   ready do: [:definition | definition load].
+   pending removeAll: ready].
   (definitions select: [:each | each isMethodDefinition]) do: [:each | each load]]].
 packages do: [:package | | expected actual |
  expected := (TonelMCReader on: directory fileName: package) snapshot definitions reject: [:each | each isOrganizationDefinition].
