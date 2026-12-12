@@ -121,4 +121,10 @@ Metacello new
 	onConflictUseLoaded;
 	load: #('Development').
 
+Metacello new
+	repository: projectsRoot, '/catalyst-architect/src';
+	baseline: 'CatalystArchitect';
+	onConflictUseLoaded;
+	load: #('Core').
+
 2 seconds wait.

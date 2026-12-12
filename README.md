@@ -133,10 +133,11 @@ bvc build --with-seaside
 This creates a `default_seaside` stone, installs Seaside and GT GemStone support,
 then uses Metacello to load Magritte and Foundation's `foundation-portable` group.
 The group contains the shared model and configuration packages, excluding GT UI
-and the mixed UI examples package. Simulator Core loads next from the local
-`catalyst-simulator/src` export, using the installed Tonel reader. Runtime and
-Process are not loaded by this temporary recipe. The default deployment path
-continues to use Rowan.
+and the mixed UI examples package. The temporary recipe then loads Runtime,
+Simulator, Inventory Core and the `Core` Metacello group of
+`BaselineOfCatalystArchitect`. Architect uses the installed Tonel reader and
+the local `catalyst-architect/src` project checkout. The default deployment
+path continues to use Rowan.
 
 The portable recipe bootstraps a pinned GemStone Tonel reader and declares a
 pinned GemStone Magritte dependency in Foundation's baseline. It checks identity,
@@ -146,6 +147,7 @@ persistence after reconnecting. A successful load writes
 Simulator's source-definition comparison, graph movement and checkpoint
 continuation checks write `stones/<deployment>/portable-simulator-validation.ston`.
 Set `BVC_SIMULATOR_SOURCE` or `BVC_SIMULATOR_REPORT` to override those defaults.
+Set `BVC_ARCHITECT_REPOSITORY` to override the local Architect Tonel repository.
 Simulator tests are optional and are not loaded by either GemStone installer.
 The recorded [GemStone 3.7.5 validation](docs/validation/seaside-foundation-2026-10-27.json)
 also includes the CLI and GT regression results. It qualifies portable loading;

@@ -636,7 +636,7 @@ class CliTests(unittest.TestCase):
 
     def use_bundled_seaside_projects(self):
         (self.project / 'config/gemstone/installers/seaside_projects.install').unlink()
-        for project in ('catalyst-simulator', 'catalyst-inventory'):
+        for project in ('catalyst-simulator', 'catalyst-inventory', 'catalyst-architect'):
             (self.project / 'git_root/projects' / project / 'src').mkdir(parents=True)
 
     def topaz_recipes(self):
@@ -648,7 +648,8 @@ class CliTests(unittest.TestCase):
         self.cli('start', 'sim-dev', '--with-seaside')
         self.assertEqual(self.topaz_recipes(), [
             'load-portable-foundation.topaz', 'load-portable-runtime.topaz',
-            'load-portable-simulator.topaz', 'load-portable-inventory.topaz'])
+            'load-portable-simulator.topaz', 'load-portable-inventory.topaz',
+            'load-portable-architect.topaz'])
         env = json.loads((self.root / 'simulator-environment').read_text())
         self.assertEqual(env['source'], str(
             self.project / 'git_root/projects/catalyst-simulator/src'))
@@ -660,7 +661,8 @@ class CliTests(unittest.TestCase):
         self.use_bundled_seaside_projects()
         marker = self.project / 'stones/.sim-dev.bvc-installing'
         recipes = ['load-portable-foundation.topaz', 'load-portable-runtime.topaz',
-                   'load-portable-simulator.topaz', 'load-portable-inventory.topaz']
+                   'load-portable-simulator.topaz', 'load-portable-inventory.topaz',
+            'load-portable-architect.topaz']
         for recipe in recipes:
             with self.subTest(recipe=recipe):
                 before = len(self.events('topaz'))
@@ -683,7 +685,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.events('topaz'), [])
         marker = self.project / 'stones/.sim-dev.bvc-installing'
         self.assertEqual(marker.read_text().strip(), 'seaside:devtools')
-        for project in ('catalyst-simulator', 'catalyst-inventory'):
+        for project in ('catalyst-simulator', 'catalyst-inventory', 'catalyst-architect'):
             (self.project / 'git_root/projects' / project / 'src').mkdir(parents=True)
         self.cli('start', 'sim-dev', '--with-seaside')
         self.assertFalse(marker.exists())

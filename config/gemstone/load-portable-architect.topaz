@@ -1,0 +1,27 @@
+iferr 1 stk
+iferr 2 stack
+iferr 3 exit
+
+## The Foundation bootstrap installs the GemStone Tonel reader.
+expectvalue true
+run
+| repository |
+repository := System gemEnvironmentVariable: 'BVC_ARCHITECT_REPOSITORY'.
+repository isNil ifTrue: [self error: 'BVC_ARCHITECT_REPOSITORY is required'].
+GsDeployer deploy: [
+  Metacello new
+    baseline: 'CatalystArchitect';
+    repository: repository;
+    onUpgradeUseIncoming;
+    onDowngradeUseIncoming;
+    load: #('Core')].
+(MetacelloProjectRegistration
+  projectSpecForClassNamed: 'BaselineOfCatalystArchitect'
+  ifAbsent: [self error: 'Architect baseline was not registered']).
+(MCWorkingCopy allWorkingCopies anySatisfy: [:copy | copy package name = 'BVC-Architect-Core'])
+  ifFalse: [self error: 'Architect Core was not loaded'].
+true
+%
+commit
+errorCount
+exit
