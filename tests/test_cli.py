@@ -123,10 +123,11 @@ else:
 
 
 class StartupScriptTests(unittest.TestCase):
-    def test_local_bloc_load_keeps_bundled_windowing_host(self):
+    def test_local_blur_load_keeps_bundled_style_and_windowing(self):
         script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
-        bloc_load = script.split("baseline: 'Bloc';", 1)[1]
-        self.assertIn("load: #('Bloc-Sparta').", bloc_load.split('Metacello new', 1)[0])
+        blur_load = script.split("(Smalltalk globals includesKey: #BlThemeableNumber) ifFalse: [", 1)[1]
+        self.assertIn("baseline: 'SpartaSkia';", blur_load)
+        self.assertIn("load: #('Bloc-Sparta') ].", blur_load)
 
     def test_inventory_loads_development_group(self):
         script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()

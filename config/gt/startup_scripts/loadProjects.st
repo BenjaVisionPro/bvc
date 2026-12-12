@@ -16,19 +16,19 @@ Metacello new baseline: 'Futures'; lock.
 "Keep the GT release's Winit bindings and Winit-Morphic renderer together."
 Metacello new baseline: 'Winit'; lock.
 
-Metacello new
-        baseline: 'SpartaSkia';
-        repository: 'tonel:///opt/git/JupiterJones/gt-blur-workspace/sparta/src';
-    	onConflictUseIncoming;
-        load.
-
-"Load the blur fork's rendering packages and keep the release's windowing host.
-The fork's BlocHost-Glutin targets Winit, while newer releases use Winit30."
-Metacello new
-        baseline: 'Bloc';
-        repository: 'tonel:///opt/git/JupiterJones/gt-blur-workspace/Bloc/src';
-    	onConflictUseLoaded;
-        load: #('Bloc-Sparta').
+"Keep the bundled renderer on GT releases with themeable metrics.
+The current blur fork predates BlThemeableNumber and its Bloc load removes it."
+(Smalltalk globals includesKey: #BlThemeableNumber) ifFalse: [
+	Metacello new
+		baseline: 'SpartaSkia';
+		repository: 'tonel:///opt/git/JupiterJones/gt-blur-workspace/sparta/src';
+		onConflictUseIncoming;
+		load.
+	Metacello new
+		baseline: 'Bloc';
+		repository: 'tonel:///opt/git/JupiterJones/gt-blur-workspace/Bloc/src';
+		onConflictUseLoaded;
+		load: #('Bloc-Sparta') ].
 
 
 Metacello new
