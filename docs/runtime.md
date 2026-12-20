@@ -1,5 +1,39 @@
 # Named Runtime lifecycle
 
+## DevTesting in the GT world
+
+Use **Runtimes → DevTesting → Start** for local editor play. Wait for the
+orchestrator, Users, Inventory and Connect to converge before signing in.
+Stop from the same row before closing GT or running a server on the same
+loopback port. The configuration remains registered while stopped. Inventory
+changes are written to the project's private snapshot. Stopping closes the
+Gateway and its sessions. Automated tests that reset fixtures still use their
+own data and ports.
+
+The DevKit build opts in when `config/DevTesting/gateway.json` exists beside
+the `devkit` directory in the project. It loads the GT adapter after its
+dependencies and registers a stopped Runtime. Repeating `BVCDevTesting install`
+leaves an existing entry untouched. The GT registry is separate from the
+stone managed by the CLI below.
+
+Keep the directory private and outside source control. It contains these files.
+
+- `gateway.json` with `gatewayName`, `bind` (fixed IPv4 loopback address and
+  port), `serverName` and `capacity` matching the saved editor Gateway.
+- `server.der`, `server-key.der` and `client.der` for the matching certificate
+  pair and pinned client, plus the trusted local `libcatalyst_connect.dylib`
+  with connection event support.
+- `editor-ada.json` and `editor-grace.json` with matching `gatewayName` and
+  one distinct private proof each in `signInProofs`. Set the editor process's
+  `TGC_EDITOR_SIGN_IN_FILE` to the desired file to switch accounts.
+- `inventory.ston`, a writable snapshot with rows for both identifiers.
+  Copy it once from the development fixture. Rebuilding preserves this file.
+
+Each proof selects an exact Users lookup. Only a matching non-admin identity
+can open a session. Inventory operations use that connection's subject.
+
+## GemStone commands
+
 Run these commands from the project directory. `GEMSTONE_STONE_NAME` selects the
 existing, running stone; these operations do not provision or start a stone.
 

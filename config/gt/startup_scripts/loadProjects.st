@@ -126,3 +126,9 @@ Metacello new
 	load: #('Core').
 
 2 seconds wait.
+
+"A local development profile opts this project into a stopped editor runtime.
+Load the adapter after Users, Gear and Connect are present."
+(FileLocator imageDirectory asFileReference parent / 'config' / 'DevTesting' / 'gateway.json') isFile ifTrue: [
+ (Smalltalk at: #BVCDevKit) iceRepository workingCopy loadPackageNamed: 'BV-Catalyst-DevTesting'.
+ (Smalltalk at: #BVCDevTesting) install ].
