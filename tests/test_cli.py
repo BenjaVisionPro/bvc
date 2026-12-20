@@ -123,6 +123,13 @@ else:
 
 
 class StartupScriptTests(unittest.TestCase):
+    def test_devkit_skips_catalyst_theme(self):
+        for path in ('projectSets/projects.ston', 'gt/startup_scripts/loadProjects.st'):
+            with self.subTest(path=path):
+                config = (REPO / 'config' / path).read_text()
+                self.assertIn('CatalystDevKit', config)
+                self.assertNotIn('CatalystTheme', config)
+
     def test_local_blur_load_keeps_bundled_style_and_windowing(self):
         script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
         blur_load = script.split("(Smalltalk globals includesKey: #BlThemeableNumber) ifFalse: [", 1)[1]

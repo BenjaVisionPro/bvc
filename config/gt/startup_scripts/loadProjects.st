@@ -54,11 +54,6 @@ Metacello new
 	version: '7.3.1'.
 
 Metacello new
-	repository: projectsRoot, '/CatalystTheme/src';
-	baseline: 'CatalystTheme';
-	load.
-
-Metacello new
 	repository: projectsRoot, '/CatalystDevKit/src';
 	baseline: 'CatalystDevKit';
 	onConflictUseLoaded;
