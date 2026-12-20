@@ -184,6 +184,7 @@ PROJECTS_ROOT="${PROJECTS_ROOT_ABS}/projects" \
 spinner_stop
 
 spinner_start "Running postLoad.st"
+BVC_PROJECT_NAME="${BVC_PROJECT_NAME}" \
 "${cli_path}" "${INSTALL_DIR}/${APP_NAME}.image" st "${postLoad_st}" --interactive --save --quit
 spinner_stop
 

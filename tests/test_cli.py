@@ -113,7 +113,10 @@ if 'st' in sys.argv:
         sys.exit(37)
     if script == 'preLoad.st':
         (pathlib.Path(sys.argv[1]).parent / (os.environ['GT_APP_NAME'] + '.image')).touch()
+    if script == 'postLoad.st':
+        (root / 'postload-project').write_text(os.environ['BVC_PROJECT_NAME'])
 else:
+    (root / 'launch-project').write_text(os.environ['BVC_PROJECT_NAME'])
     with (root / 'launches').open('a') as f:
         f.write(str(os.getpid()) + '\n')
     if os.environ.get('FAIL_LAUNCH'):
@@ -412,6 +415,12 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.events('startStone.solo'), [])
         self.assertEqual((self.root / 'loads').read_text().splitlines(),
                          ['preLoad.st', 'loadProjects.st', 'postLoad.st'])
+
+    def test_world_receives_project_name_independent_of_app_name(self):
+        self.cli('run', GT_APP_NAME='Custom App')
+        self.assertTrue((self.project / 'devkit/Custom App.image').exists())
+        self.assertEqual((self.root / 'postload-project').read_text(), 'My Game')
+        self.assertEqual((self.root / 'launch-project').read_text(), 'My Game')
 
     def test_run_twice_reuses_build_and_process(self):
         self.cli('run')

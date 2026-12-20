@@ -53,7 +53,7 @@ image_file="${gt_dir}/${GT_APP_NAME}.image"
 information_banner "Launching DevKit from ${exe_path} with image ${image_file}"
 (
   cd "$gt_dir"
-  nohup "$exe_path" --interactive "$image_file" >> "${gt_dir}/bvc.log" 2>&1 &
+  BVC_PROJECT_NAME="${BVC_PROJECT_NAME}" nohup "$exe_path" --interactive "$image_file" >> "${gt_dir}/bvc.log" 2>&1 &
   printf '%s\n' "$!" > "${gt_dir}/.bvc.pid"
   disown || true
 )
