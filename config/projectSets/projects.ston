@@ -44,6 +44,12 @@ GDKProjectSet {
 				'origin' : 'git@github.com:BenjaVision-Catalyst/catalyst-inventory.git'
 			}
 		},
+		'catalyst-crafting' : {
+			'revision' : 'main',
+			'gitUrls' : {
+				'origin' : 'git@github.com:BenjaVision-Catalyst/catalyst-crafting.git'
+			}
+		},
 		'catalyst-users' : {
 			'revision' : 'main',
 			'gitUrls' : {

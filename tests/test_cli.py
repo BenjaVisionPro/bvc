@@ -153,6 +153,19 @@ class StartupScriptTests(unittest.TestCase):
         inventory_load = script.split("baseline: 'CatalystInventory';", 1)[1]
         self.assertIn("load: #('Development').", inventory_load.split('Metacello new', 1)[0])
 
+    def test_local_crafting_before_factories_and_dev_testing(self):
+        projects = (REPO / 'config/projectSets/projects.ston').read_text()
+        self.assertIn("'catalyst-crafting' :", projects)
+        self.assertIn('BenjaVision-Catalyst/catalyst-crafting.git', projects)
+        script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
+        markers = ["baseline: 'CatalystInventory';", "baseline: 'CatalystUsers';",
+                   "projectsRoot, '/catalyst-crafting/src'", "baseline: 'CatalystCrafting';",
+                   "'/catalyst-crafting/factories/src'", "baseline: 'ThatGameFactories';",
+                   "loadPackageNamed: 'BV-Catalyst-DevTesting'"]
+        positions = [script.index(marker) for marker in markers]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("load: #('Development').", script[positions[-2]:positions[-1]])
+
     def test_connect_is_registered_before_users_resolves_its_dependency(self):
         script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
         self.assertLess(script.index("baseline: 'CatalystConnect';"),

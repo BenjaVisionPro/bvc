@@ -125,6 +125,20 @@ Metacello new
 	onConflictUseLoaded;
 	load: #('Core').
 
+"Register local Crafting before resolving the ThatGame catalog. Factories is
+a second Tonel root in the same checkout, not a second Iceberg repository."
+Metacello new
+	repository: projectsRoot, '/catalyst-crafting/src';
+	baseline: 'CatalystCrafting';
+	onConflictUseLoaded;
+	load: #('Core').
+
+Metacello new
+	repository: 'tonel://', (OSPlatform current environment at: 'PROJECTS_ROOT'), '/catalyst-crafting/factories/src';
+	baseline: 'ThatGameFactories';
+	onConflictUseLoaded;
+	load: #('Development').
+
 2 seconds wait.
 
 "A local development profile opts this project into a stopped editor runtime.
