@@ -141,8 +141,18 @@ Metacello new
 
 2 seconds wait.
 
-"A local development profile opts this project into a stopped editor runtime.
-Load the adapter after Users, Gear and Connect are present."
-(FileLocator imageDirectory asFileReference parent / 'config' / 'DevTesting' / 'gateway.json') isFile ifTrue: [
+"The optional Fabric composition depends on the domain services above.
+Keep GT checkpoints and the BVC deployment profiles outside the checkout."
+(FileLocator imageDirectory asFileReference parent / 'config' / 'DevTesting' / 'fabric.json') isFile ifTrue: [
+ | profile source |
+ profile := STONJSON fromString: (FileLocator imageDirectory asFileReference parent / 'config' / 'DevTesting' / 'fabric.json') contents.
+ source := (profile at: 'source') asFileReference.
+ (source isAbsolute and: [ (source / 'BaselineOfCatalystFabric') isDirectory ])
+    ifFalse: [ Error signal: 'Missing local Fabric source' ].
+ Metacello new
+    repository: 'tonel://', source fullName;
+    baseline: 'CatalystFabric';
+    onConflictUseLoaded;
+    load: 'Development'.
  (Smalltalk at: #BVCDevKit) iceRepository workingCopy loadPackageNamed: 'BV-Catalyst-DevTesting'.
  (Smalltalk at: #BVCDevTesting) install ].

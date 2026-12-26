@@ -1,36 +1,40 @@
 # Named Runtime lifecycle
 
-## DevTesting in the GT world
+## Fabric in the DevKit
 
-Use **Runtimes → DevTesting → Start** for local editor play. Wait for the
-orchestrator, Users, Inventory and Connect to converge before signing in.
-Stop from the same row before closing GT or running a server on the same
-loopback port. The configuration remains registered while stopped. Inventory
-changes are written to the project's private snapshot. Stopping closes the
-Gateway and its sessions. Automated tests that reset fixtures still use their
-own data and ports.
+The Runtimes card manages private local GT profiles and named deployments in
+provisioned GemStone projects. To enable the Fabric editor, create
+`config/DevTesting/fabric.json` in the GT project before building. Set
+`source` to the absolute Catalyst workspace `Fabric/src` directory and
+`bvc` to the absolute executable. Use a trusted checkout of each. The build
+loads the Fabric Development group after its service dependencies. It
+registers DevTesting without starting a worker. A project with no Fabric
+configuration keeps the basic Runtime card.
 
-The DevKit build opts in when `config/DevTesting/gateway.json` exists beside
-the `devkit` directory in the project. It loads the GT adapter after its
-dependencies and registers a stopped Runtime. Repeating `BVCDevTesting install`
-leaves an existing entry untouched. The GT registry is separate from the
-stone managed by the CLI below.
+For local play the same JSON contains `gatewayName`, `bind` (IPv4 loopback
+and a fixed port), `serverName` and `capacity`. The private directory contains
+`server.der`, `server-key.der`, `client.der` and the matching version 2
+`libcatalyst_connect.dylib` with connection events. Use
+`editor/gateways.json` and separate `editor/<player>.json` files for
+`editor-ada`, `editor-grace` and `jupiter-player`. Each file has the matching
+`gatewayName` and one unique 64-character lowercase hexadecimal sign-in
+proof in `signInProofs`. Keep this directory owner-only and outside Git.
+The initial Inventory fixture is a format 4 `inventory.ston` for Ada and
+Grace. The Fabric provisions Jupiter separately.
 
-Keep the directory private and outside source control. It contains these files.
+Create and start local Fabrics from the card. Only one runs at a time in an
+image. Stop it before closing GT. Each clean stop checkpoints the five
+domain partitions under `targets/<name>.ston`. Back up the whole project
+configuration before rebuilding. Local stores are for development and have
+no cross-process or crash durability guarantee.
 
-- `gateway.json` with `gatewayName`, `bind` (fixed IPv4 loopback address and
-  port), `serverName` and `capacity` matching the saved editor Gateway.
-- `server.der`, `server-key.der` and `client.der` for the matching certificate
-  pair and pinned client, plus the trusted local `libcatalyst_connect.dylib`
-  with connection event support.
-- `editor-ada.json` and `editor-grace.json` with matching `gatewayName` and
-  one distinct private proof each in `signInProofs`. Set the editor process's
-  `TGC_EDITOR_SIGN_IN_FILE` to the desired file to switch accounts.
-- `inventory.ston`, a writable snapshot with rows for both identifiers.
-  Copy it once from the development fixture. Rebuilding preserves this file.
-
-Each proof selects an exact Users lookup. Only a matching non-admin identity
-can open a session. Inventory operations use that connection's subject.
+Use the database button to register a prepared GemStone project and the path
+of a reviewed Runtime configuration. Refresh reads status through BVC.
+Deploy is available for a stopped or unconfigured Runtime. It applies the
+configuration and starts the named deployment on an already provisioned
+Stone. Start alone reuses its accepted configuration. Closing GT leaves the
+Stone and its workers running. Each project must target a distinct Stone.
+The current deployment console uses the That Game development contract.
 
 ## GemStone commands
 

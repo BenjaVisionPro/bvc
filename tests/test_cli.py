@@ -128,7 +128,10 @@ else:
 class StartupScriptTests(unittest.TestCase):
     def test_dev_testing_is_project_opt_in_after_service_loading(self):
         script = (REPO / 'config/gt/startup_scripts/loadProjects.st').read_text()
-        before, after = script.split("/ 'DevTesting' / 'gateway.json') isFile ifTrue: [")
+        before, after = script.split("/ 'DevTesting' / 'fabric.json') isFile ifTrue: [")
+        self.assertNotIn("/ 'DevTesting' / 'gateway.json'", script)
+        self.assertLess(after.index("baseline: 'CatalystFabric'"), after.index("load: 'Development'"))
+        self.assertLess(after.index("load: 'Development'"), after.index("loadPackageNamed: 'BV-Catalyst-DevTesting'"))
         for baseline in ('CatalystRuntime', 'CatalystInventory', 'CatalystConnect', 'CatalystUsers'):
             self.assertIn(f"baseline: '{baseline}'", before)
         self.assertNotIn('BVCDevTesting', before)
